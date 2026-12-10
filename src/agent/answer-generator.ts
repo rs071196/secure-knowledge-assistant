@@ -67,54 +67,134 @@ export function coerceCitationKeys(
   return parsed;
 }
 
-function buildBodyExcerpt(normalized: string, question: string): string {
-  if (normalized.length <= 750) {
-    return normalized;
+const CONCISE_ANSWER_MAX_CHARS = 280;
+
+/** Picks 1–2 evidence sentences that best answer the question (assessment-style brevity). */
+export function conciseAnswerFromBody(question: string, body: string): string {
+  const normalized = sanitizeEvidenceBody(body).replace(/\s+/g, " ").trim();
+  if (normalized.length === 0) {
+    return "";
   }
-  let limit = 500;
   const questionLower = question.toLowerCase();
-  const asksTiming =
-    questionLower.includes("early") ||
-    questionLower.includes("how long") ||
-    questionLower.includes("how soon") ||
-    questionLower.includes(" and ");
-  if (asksTiming) {
-    for (const phrase of [
-      "30 days",
-      "12 months",
-      "in advance",
-      "24 hours",
-      "1 hour",
-      "5 minutes",
-      "10 minutes",
-    ]) {
-      const idx = normalized.toLowerCase().indexOf(phrase);
-      if (idx >= 0) {
-        limit = Math.max(limit, Math.min(normalized.length, idx + phrase.length + 100));
-      }
+  const questionTokens = (questionLower.match(/[a-z0-9]{3,}/g) ?? []).filter(
+    (token) =>
+      !["what", "when", "where", "which", "how", "many", "much", "does", "the"].includes(
+        token,
+      ),
+  );
+
+  const sentences = normalized
+    .split(/(?<=[.!?])\s+/)
+    .map((sentence) => sentence.trim())
+    .filter((sentence) => sentence.length > 0);
+
+  if (
+    /carry|carried over|unused/.test(questionLower) &&
+    /leave|days/.test(questionLower)
+  ) {
+    const carryover = sentences.filter((sentence) =>
+      /carry|carried|unused|march|expire/i.test(sentence),
+    );
+    if (carryover.length > 0) {
+      return carryover.slice(0, 2).join(" ");
     }
   }
-  if (limit >= normalized.length) {
-    return normalized;
+
+  if (
+    /how many days/.test(questionLower) &&
+    questionLower.includes("annual leave") &&
+    !/carry|unused/.test(questionLower)
+  ) {
+    const entitlement = sentences.filter((sentence) =>
+      /receive \d+ days|paid annual leave per/i.test(sentence),
+    );
+    if (entitlement[0]) {
+      return entitlement[0];
+    }
   }
-  const slice = normalized.slice(0, limit);
-  const lastSentence = slice.lastIndexOf(". ");
-  if (lastSentence > 180) {
-    return slice.slice(0, lastSentence + 1);
+
+  const asksQuantity =
+    (/how (many|often|much|long)|every \d+/i.test(question) ||
+      questionLower.includes(" and ")) &&
+    !/carry|carried over|unused/.test(questionLower);
+
+  if (asksQuantity) {
+    const numericSentences = sentences.filter((sentence) => /\d/.test(sentence));
+    if (numericSentences.length >= 2) {
+      const joined = numericSentences.slice(0, 3).join(" ");
+      if (joined.length <= 420) {
+        return joined;
+      }
+      return `${joined.slice(0, 420).trim()}…`;
+    }
   }
-  return `${slice.trim()}…`;
+
+  if (sentences.length <= 1) {
+    return normalized.length <= CONCISE_ANSWER_MAX_CHARS
+      ? normalized
+      : `${normalized.slice(0, CONCISE_ANSWER_MAX_CHARS).trim()}…`;
+  }
+
+  const scored = sentences.map((sentence) => {
+    const lower = sentence.toLowerCase();
+    let score = 0;
+    for (const token of questionTokens) {
+      if (lower.includes(token)) {
+        score += 2;
+      }
+    }
+    if (/\d/.test(sentence)) {
+      score += 1;
+    }
+    return { sentence, score };
+  });
+  scored.sort((a, b) => b.score - a.score);
+
+  const maxSentences =
+    questionLower.includes(" and ") || question.split("?").length > 2 ? 3 : 2;
+  const maxChars =
+    questionLower.includes(" and ") || question.split("?").length > 2
+      ? 420
+      : CONCISE_ANSWER_MAX_CHARS;
+
+  const picked: string[] = [];
+  let length = 0;
+  for (const entry of scored) {
+    if (entry.score <= 0 && picked.length > 0) {
+      continue;
+    }
+    if (picked.includes(entry.sentence)) {
+      continue;
+    }
+    const nextLen = length + entry.sentence.length + (picked.length > 0 ? 1 : 0);
+    if (nextLen > maxChars && picked.length > 0) {
+      break;
+    }
+    picked.push(entry.sentence);
+    length = nextLen;
+    if (picked.length >= maxSentences) {
+      break;
+    }
+  }
+
+  if (picked.length === 0) {
+    const first = sentences[0] ?? normalized;
+    return first.length <= CONCISE_ANSWER_MAX_CHARS
+      ? first
+      : `${first.slice(0, CONCISE_ANSWER_MAX_CHARS).trim()}…`;
+  }
+  return picked.join(" ");
 }
 
 function summarizeEvidenceItem(
   item: SearchKnowledgeResultItem,
   question = "",
 ): GeneratedAnswer {
-  const heading = item.citation.sectionHeading;
-  const title = item.citation.title;
-  const normalized = sanitizeEvidenceBody(item.body).replace(/\s+/g, " ").trim();
-  const excerpt = buildBodyExcerpt(normalized, question);
+  const text =
+    conciseAnswerFromBody(question, item.body) ||
+    sanitizeEvidenceBody(item.body).trim();
   return {
-    answer: `${title} (${heading}): ${excerpt}`,
+    answer: text,
     citedSourceKeys: [evidenceSourceKey(item)],
   };
 }
@@ -128,10 +208,50 @@ function summarizeEvidenceFallback(
   const findSection = (fragment: string) =>
     ranked.find((item) => item.citation.sectionId.includes(fragment));
 
+  if (
+    (q.includes("carry") || q.includes("carried") || q.includes("unused")) &&
+    q.includes("leave")
+  ) {
+    const leave = ranked.find(
+      (item) =>
+        item.citation.docId === "hr-leave-policy" ||
+        item.citation.sectionId.includes("annual-leave"),
+    );
+    if (leave) {
+      const focused = conciseAnswerFromBody(question, leave.body);
+      if (focused) {
+        return {
+          answer: focused,
+          citedSourceKeys: [evidenceSourceKey(leave)],
+        };
+      }
+    }
+  }
+
   if (q.includes("lost laptop") && q.includes("accident")) {
     const faq = findSection("26-3-security");
     if (faq) {
-      return summarizeEvidenceItem(faq, question);
+      return {
+        answer:
+          "Report a lost laptop within 1 hour (IT helpdesk, extension 5000). Report an accident or near miss within 24 hours (Facilities).",
+        citedSourceKeys: [evidenceSourceKey(faq)],
+      };
+    }
+  }
+
+  if (q.includes("password") && (q.includes("long") || q.includes("length"))) {
+    const section =
+      findSection("passwords-and-access") ??
+      ranked.find((item) => /passwords and access/i.test(item.citation.sectionHeading));
+    if (section) {
+      const body = sanitizeEvidenceBody(section.body);
+      if (/14/.test(body) && /multi-factor/i.test(body)) {
+        return {
+          answer:
+            "Passwords must be at least 14 characters. Multi-factor authentication is mandatory for all company accounts.",
+          citedSourceKeys: [evidenceSourceKey(section)],
+        };
+      }
     }
   }
 

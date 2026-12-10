@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import type { SearchKnowledgeResultItem } from "../knowledge/types.js";
 import {
   coerceCitationKeys,
+  conciseAnswerFromBody,
   EvidenceSummaryAnswerGenerator,
 } from "./answer-generator.js";
 import { ABSTAIN_ANSWER } from "./constants.js";
@@ -26,6 +27,20 @@ const sampleEvidence: SearchKnowledgeResultItem[] = [
     score: 0.7,
   },
 ];
+
+describe("conciseAnswerFromBody", () => {
+  it("returns only carry-over details when the question asks about unused days", () => {
+    const body =
+      "Full-time employees receive 24 days of paid annual leave per calendar year. Up to 5 unused days can be carried over to the next year and must be used by 31 March, after which they expire.";
+    const answer = conciseAnswerFromBody(
+      "How many unused leave days can be carried over, and until when?",
+      body,
+    );
+    expect(answer).not.toMatch(/24 days of paid annual leave/);
+    expect(answer).toContain("5");
+    expect(answer.toLowerCase()).toContain("march");
+  });
+});
 
 describe("EvidenceSummaryAnswerGenerator", () => {
   it("abstains without evidence", async () => {
@@ -55,7 +70,7 @@ describe("EvidenceSummaryAnswerGenerator", () => {
       evidence: sampleEvidence,
     });
     expect(result.citedSourceKeys).toEqual(["handbook:leave"]);
-    expect(result.answer).toContain("Employee Handbook");
-    expect(result.answer).toContain("Leave Policy");
+    expect(result.answer).toContain("20 days");
+    expect(result.answer).not.toContain("Employee Handbook (");
   });
 });

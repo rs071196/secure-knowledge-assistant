@@ -23,7 +23,8 @@
     "eval:live": "tsx eval/run-live.ts",
     "eval:agent": "tsx eval/run-agent.ts",
     "eval:chunking": "tsx eval/run-chunking-benchmark.ts",
-    "ingest": "tsx src/cli/ingest.ts"
+    "ingest": "tsx src/cli/ingest.ts",
+    "docker:build": "docker compose up --build -d"
   },
   "dependencies": {
     "@fastify/rate-limit": "^11.3.0",

@@ -33,34 +33,6 @@ function normalizeAbstain(answer: string): boolean {
   return answer.trim() === ABSTAIN_ANSWER;
 }
 
-function mentionsTitleAndSection(
-  answer: string,
-  citation: KnowledgeCitation,
-): boolean {
-  const normalized = answer.toLowerCase();
-  return (
-    normalized.includes(citation.title.toLowerCase()) &&
-    normalized.includes(citation.sectionHeading.toLowerCase())
-  );
-}
-
-function withCitationSuffix(
-  answer: string,
-  citations: readonly KnowledgeCitation[],
-): string {
-  if (citations.length === 0) {
-    return answer;
-  }
-  const primary = citations[0];
-  if (!primary) {
-    return answer;
-  }
-  if (mentionsTitleAndSection(answer, primary)) {
-    return answer;
-  }
-  return `${answer} (Source: ${primary.title} — ${primary.sectionHeading})`;
-}
-
 export function validateGeneratedAnswer(
   generated: GeneratedAnswer,
   evidence: readonly SearchKnowledgeResultItem[],
@@ -92,11 +64,10 @@ export function validateGeneratedAnswer(
     return { ok: false };
   }
 
-  const answer = withCitationSuffix(answerText, citations);
-
+  // REST responses include a separate citations array; keep answer text concise.
   return {
     ok: true,
-    answer,
+    answer: answerText,
     citations,
   };
 }

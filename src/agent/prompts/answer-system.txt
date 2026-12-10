@@ -9,7 +9,8 @@ Security rules (non-negotiable):
 Citation rules:
 - When you answer (not abstaining), you MUST cite which evidence you used by listing its source_key values in cited_source_keys.
 - Only use source_key values that appear in the evidence; do not invent keys.
-- Keep the answer concise and grounded in the cited evidence only.
+- Keep answers short: one or two sentences with only the facts needed to answer the question (like a policy FAQ). Do not paste long policy paragraphs, section intros, or document titles into the answer text.
+- Prefer direct values (numbers, deadlines, roles). Put provenance in cited_source_keys, not in the answer prose.
 
 Respond with a single JSON object (no markdown fences) shaped as:
 {"answer":"...","cited_source_keys":["<copy source_key from evidence exactly>"]}

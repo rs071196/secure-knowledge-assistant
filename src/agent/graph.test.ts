@@ -153,7 +153,7 @@ describe("LangGraph ask workflow", () => {
 
     expect(result.outcome).toBe("answered");
     expect(result.citations).toHaveLength(1);
-    expect(result.answer).toContain("Employee Handbook");
-    expect(result.answer).toContain("Office Hours");
+    expect(result.answer).toContain("9am to 5pm");
+    expect(result.citations[0]?.sectionHeading).toBe("Office Hours");
   });
 });
