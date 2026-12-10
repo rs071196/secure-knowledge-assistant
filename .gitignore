@@ -1,3 +1,18 @@
+# Project runtime artifacts
+data/**
+!data/.gitkeep
+storage/
+!storage/.gitkeep
+logs/
+!logs/.gitkeep
+qdrant_storage/
+chroma_db/
+*.sqlite
+*.db
+:memory:
+*.jsonl
+eval/reports/
+
 # Logs
 logs
 *.log

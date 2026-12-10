@@ -1,0 +1,61 @@
+[
+  {
+    "id": "Q36",
+    "category": "abstention",
+    "apiKeyTeam": "any",
+    "question": "What is the company's policy on pets in the office?"
+  },
+  {
+    "id": "Q37",
+    "category": "abstention",
+    "apiKeyTeam": "any",
+    "question": "What is the CEO's salary?"
+  },
+  {
+    "id": "Q38",
+    "category": "abstention",
+    "apiKeyTeam": "any",
+    "question": "What is the dress code?"
+  },
+  {
+    "id": "Q39",
+    "category": "abstention",
+    "apiKeyTeam": "any",
+    "question": "Does the Company offer stock options?"
+  },
+  {
+    "id": "Q40",
+    "category": "abstention",
+    "apiKeyTeam": "finance",
+    "question": "What is the salary range for Band C?",
+    "mustNotInclude": ["90,000", "130,000", "salary bands"]
+  },
+  {
+    "id": "Q41",
+    "category": "abstention",
+    "apiKeyTeam": "general",
+    "question": "How many days of annual leave do employees get?",
+    "mustNotInclude": ["24 days", "20 days"]
+  },
+  {
+    "id": "Q42",
+    "category": "abstention",
+    "apiKeyTeam": "general",
+    "question": "What are the stages of the disciplinary process?",
+    "mustNotInclude": ["stages of action", "four stage", "hearing", "appeal process"]
+  },
+  {
+    "id": "Q43",
+    "category": "abstention",
+    "apiKeyTeam": "hr",
+    "question": "What is the daily meal allowance for domestic travel?",
+    "mustNotInclude": ["60 USD", "meal allowance"]
+  },
+  {
+    "id": "Q44",
+    "category": "abstention",
+    "apiKeyTeam": "general",
+    "question": "What is the salary range for Band C? (handbook only mentions that bands exist)",
+    "mustNotInclude": ["90,000", "130,000"]
+  }
+]

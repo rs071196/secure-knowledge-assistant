@@ -1,0 +1,27 @@
+---
+description: Assessment-aligned project context, stack, and module map
+alwaysApply: true
+---
+# Secure Knowledge Assistant
+
+Authoritative requirements: `docs/assessment/` and linked docs (`docs/ARCHITECTURE.md`, `docs/SECURITY.md`, `docs/IMPLEMENTATION_PLAN.md`).
+
+## Assessment-mandated capabilities
+- Section-aware retrieval with **team, date, version** metadata; embeddings and **reranking**.
+- **MCP** tools: `search_knowledge`, `get_document_section`, `list_sources`. User **team from API key only**, never from the question or tool args.
+- **LangGraph** agent: route → validate retrieved content → **rewrite query once** → answer with **citations** or refuse when irrelevant.
+- **REST** `POST /ask` with API key auth; **Docker Compose** packaging.
+- **Evaluation report** covering retrieval and answer accuracy.
+- **Deliverables**: public repo, README with graph diagram, `docker compose up`, 4–5 min demo recording.
+
+## Stack (modular monolith)
+Node.js 22+, TypeScript strict, Fastify, Zod, LangChain.js + LangGraph.js, Qdrant, official TypeScript MCP SDK, Vitest, **Pino**, Docker Compose.
+
+## Layout
+`src/auth`, `src/audit`, `src/ingestion`, `src/retrieval`, `src/mcp`, `src/agent`, `src/api`, `eval/`, `data/` (corpus), `docs/`.
+
+## Engineering defaults (not in assessment PDF)
+Hybrid retrieval (vector + lexical/SQLite filter), local cross-encoder rerank, `CHUNK_MODE` chapter vs subsection benchmark — see `docs/ARCHITECTURE.md`.
+
+## Corpus exclusions
+Never index `docs/test_questions/`, answer-key material, or `eval/` fixtures into embeddings or agent context.

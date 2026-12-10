@@ -1,0 +1,11 @@
+---
+description: TypeScript, ESM, and module conventions
+globs: ["**/*.ts", "**/tsconfig.json"]
+alwaysApply: false
+---
+- **Node.js 22+**, `"module": "NodeNext"`, `strict: true`, ESM imports with **`.js` extensions**.
+- Validate external input with **Zod** at API and MCP boundaries.
+- **Modular monolith**: one deployable service; no microservices or extra processes unless Docker Compose requires them (API, MCP, Qdrant).
+- Keep files **under ~250 lines**; split by responsibility before adding dependencies.
+- Use **Pino** for structured logs; never log raw API keys or restricted document bodies (see `02-security-and-acl.mdc`).
+- Prefer existing patterns in `src/` over new frameworks or agents.

@@ -1,0 +1,21 @@
+---
+description: Markdown ingestion, versioning, chunking, retrieval
+globs: ["src/ingestion/**/*.ts", "src/retrieval/**/*.ts", "data/**/*.md"]
+alwaysApply: false
+---
+## Assessment
+- Split documents **by section**; retain **team, date, version** metadata.
+- **Embeddings** + **rerank** in the retrieval pipeline.
+
+## Dataset conventions (evaluation corpus)
+- YAML frontmatter: `title`, `doc_id`, `team`, `date`, `version`.
+- **`doc_id` dedup**: only latest `version` searchable/listable (e.g. Leave Policy v2 over v1).
+- Headings: `##` chapters; `###` subsections (handbook). Prefix chunks with document/chapter/section context for small chunks.
+
+## Defaults
+- `CHUNK_MODE=subsection` (`###`); `chapter` mode for Part G benchmark (`docs/IMPLEMENTATION_PLAN.md` phase 16).
+- Index only `data/` markdown; exclude `eval/`, `*test_questions*`, and answer-key paths.
+
+## Retrieval
+- Apply **team filter** (`general` → `all`; `hr` → `hr`+`all`; `finance` → `finance`+`all`) at query time.
+- Hybrid retrieval + reranker details: `docs/ARCHITECTURE.md`.

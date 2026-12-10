@@ -1,0 +1,53 @@
+{
+  "name": "secure-knowledge-assistant",
+  "version": "0.1.0",
+  "description": "RBAC-secured RAG knowledge assistant",
+  "type": "module",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "mcp": "tsx src/mcp-server.ts",
+    "start": "node dist/start.js",
+    "start:rest": "node dist/server.js",
+    "ingest:prod": "node dist/cli/ingest.js",
+    "build": "tsc -p tsconfig.json && mkdir -p dist/agent/prompts && cp src/agent/prompts/*.txt dist/agent/prompts/",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --check .",
+    "format:write": "prettier --write .",
+    "test": "vitest run",
+    "eval:mock": "tsx eval/run-mock.ts",
+    "eval:live": "tsx eval/run-live.ts",
+    "eval:agent": "tsx eval/run-agent.ts",
+    "eval:chunking": "tsx eval/run-chunking-benchmark.ts",
+    "ingest": "tsx src/cli/ingest.ts"
+  },
+  "dependencies": {
+    "@fastify/rate-limit": "^11.3.0",
+    "@langchain/core": "^1.5.3",
+    "@langchain/langgraph": "^1.7.7",
+    "@langchain/openai": "^1.8.7",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@qdrant/js-client-rest": "^1.20.0",
+    "better-sqlite3": "^13.2.0",
+    "dotenv": "^16.6.1",
+    "fastify": "^5.6.0",
+    "pino": "^10.4.0",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.34.0",
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/node": "^22.18.0",
+    "eslint": "^9.34.0",
+    "eslint-config-prettier": "^10.1.8",
+    "prettier": "^3.6.2",
+    "tsx": "^4.20.5",
+    "typescript": "^5.9.2",
+    "typescript-eslint": "^8.42.0",
+    "vitest": "^3.2.4"
+  }
+}

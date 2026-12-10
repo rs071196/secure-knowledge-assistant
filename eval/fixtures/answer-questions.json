@@ -1,0 +1,493 @@
+[
+  {
+    "id": "Q1",
+    "category": "short_doc",
+    "apiKeyTeam": "hr",
+    "question": "How many days of annual leave do employees get?",
+    "answer": { "mustInclude": ["24"], "mustNotInclude": ["20 days"] },
+    "expectedCitations": [{ "docId": "hr-leave-policy", "sectionId": "annual-leave" }]
+  },
+  {
+    "id": "Q2",
+    "category": "short_doc",
+    "apiKeyTeam": "hr",
+    "question": "How many unused leave days can be carried over, and until when?",
+    "answer": { "mustInclude": ["5", "31 march"] },
+    "expectedCitations": [{ "docId": "hr-leave-policy", "sectionId": "annual-leave" }]
+  },
+  {
+    "id": "Q3",
+    "category": "short_doc",
+    "apiKeyTeam": "hr",
+    "question": "What is the salary range for Band C?",
+    "answer": { "mustInclude": ["90,000", "130,000"] },
+    "expectedCitations": [{ "docId": "hr-salary-bands", "sectionId": "band-structure" }]
+  },
+  {
+    "id": "Q4",
+    "category": "short_doc",
+    "apiKeyTeam": "hr",
+    "question": "How long does HR have to complete an investigation?",
+    "answer": { "mustInclude": ["10 working days"] },
+    "expectedCitations": [{ "docId": "hr-disciplinary-process", "sectionId": "investigation" }]
+  },
+  {
+    "id": "Q5",
+    "category": "short_doc",
+    "apiKeyTeam": "hr",
+    "question": "How soon must a lost laptop be reported?",
+    "answer": { "mustInclude": ["1 hour", "5000"] },
+    "expectedCitations": [],
+    "acceptableCitationSets": [
+      [{ "docId": "all-it-security-handbook", "sectionId": "devices" }],
+      [
+        {
+          "docId": "all-employee-handbook",
+          "sectionId": "11-information-security-and-data-privacy/11-3-lost-or-stolen-devices",
+          "sectionHeadingPrefix": "11.3"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "Q6",
+    "category": "short_doc",
+    "apiKeyTeam": "finance",
+    "question": "What is the daily meal allowance for international travel?",
+    "answer": { "mustInclude": ["60"] },
+    "expectedCitations": [{ "docId": "finance-expense-policy", "sectionId": "meal-allowance" }]
+  },
+  {
+    "id": "Q7",
+    "category": "short_doc",
+    "apiKeyTeam": "finance",
+    "question": "Who must approve a 7,500 USD purchase?",
+    "answer": { "mustInclude": ["department head", "quote"] },
+    "expectedCitations": [{ "docId": "finance-budget-approval", "sectionId": "approval-limits" }]
+  },
+  {
+    "id": "Q8",
+    "category": "short_doc",
+    "apiKeyTeam": "finance",
+    "question": "How long must financial records be kept?",
+    "answer": { "mustInclude": ["7 years"] },
+    "expectedCitations": [{ "docId": "finance-audit-checklist", "sectionId": "record-retention" }]
+  },
+  {
+    "id": "Q9",
+    "category": "short_doc",
+    "apiKeyTeam": "finance",
+    "question": "When can I fly business class?",
+    "answer": { "mustInclude": ["6 hours", "vice president"] },
+    "expectedCitations": [{ "docId": "finance-expense-policy", "sectionId": "air-travel" }]
+  },
+  {
+    "id": "Q10",
+    "category": "short_doc",
+    "apiKeyTeam": "finance",
+    "question": "How quickly must a Severity 1 incident be acknowledged?",
+    "answer": { "mustInclude": ["5 minutes"] },
+    "expectedCitations": [],
+    "acceptableCitationSets": [
+      [{ "docId": "all-incident-runbook", "sectionId": "response-times" }],
+      [
+        {
+          "docId": "all-employee-handbook",
+          "sectionId": "19-on-call-and-out-of-hours-support/19-3-response-commitments",
+          "sectionHeadingPrefix": "19.3"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "Q11",
+    "category": "short_doc",
+    "apiKeyTeam": "general",
+    "question": "What are the office hours?",
+    "answer": { "mustInclude": ["9:30", "18:00", "monday", "friday"] },
+    "expectedCitations": [],
+    "acceptableCitationSets": [
+      [{ "docId": "all-office-holiday-list", "sectionId": "office-hours" }],
+      [
+        {
+          "docId": "all-employee-handbook",
+          "sectionId": "3-employment-basics/3-2-standard-working-hours",
+          "sectionHeadingPrefix": "3.2"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "Q12",
+    "category": "short_doc",
+    "apiKeyTeam": "general",
+    "question": "How soon must a conflict of interest be declared?",
+    "answer": { "mustInclude": ["7 days"] },
+    "expectedCitations": [],
+    "acceptableCitationSets": [
+      [{ "docId": "all-code-of-conduct", "sectionId": "conflicts-of-interest" }],
+      [
+        {
+          "docId": "all-employee-handbook",
+          "sectionId": "17-raising-concerns-and-resolving-disagreements/17-6-conflicts-of-interest",
+          "sectionHeadingPrefix": "17.6"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "Q13",
+    "category": "short_doc",
+    "apiKeyTeam": "general",
+    "question": "How long must passwords be?",
+    "answer": { "mustInclude": ["14", "multi-factor"] },
+    "expectedCitations": [],
+    "acceptableCitationSets": [
+      [{ "docId": "all-it-security-handbook", "sectionId": "passwords-and-access" }],
+      [
+        {
+          "docId": "all-employee-handbook",
+          "sectionId": "11-information-security-and-data-privacy/11-2-passwords-and-multi-factor-authentication",
+          "sectionHeadingPrefix": "11.2"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "Q14",
+    "category": "short_doc",
+    "apiKeyTeam": "general",
+    "question": "How many paid holidays does the company observe in 2026?",
+    "answer": { "mustInclude": ["12"] },
+    "expectedCitations": [{ "docId": "all-office-holiday-list", "sectionId": "company-holidays" }]
+  },
+  {
+    "id": "Q15",
+    "category": "handbook",
+    "apiKeyTeam": "general",
+    "question": "How many days a year can I work from another country, and how early must I ask?",
+    "answer": { "mustInclude": ["20", "30 days"] },
+    "expectedCitations": [
+      {
+        "docId": "all-employee-handbook",
+        "sectionId": "5-remote-and-hybrid-working/5-3-working-from-another-location",
+        "sectionHeadingPrefix": "5.3"
+      }
+    ]
+  },
+  {
+    "id": "Q16",
+    "category": "handbook",
+    "apiKeyTeam": "general",
+    "question": "How much is the home office stipend?",
+    "answer": { "mustInclude": ["500", "30"] },
+    "expectedCitations": [
+      {
+        "docId": "all-employee-handbook",
+        "sectionId": "5-remote-and-hybrid-working/5-4-home-office-support",
+        "sectionHeadingPrefix": "5.4"
+      }
+    ]
+  },
+  {
+    "id": "Q17",
+    "category": "handbook",
+    "apiKeyTeam": "general",
+    "question": "How long does a Performance Improvement Plan last, and how often are there check-ins?",
+    "answer": { "mustInclude": ["60", "two weeks"] },
+    "expectedCitations": [
+      {
+        "docId": "all-employee-handbook",
+        "sectionId": "6-performance-management/6-6-performance-improvement-plans",
+        "sectionHeadingPrefix": "6.6"
+      }
+    ]
+  },
+  {
+    "id": "Q18",
+    "category": "handbook",
+    "apiKeyTeam": "general",
+    "question": "How much of my degree tuition does the Company pay, and when must I repay it?",
+    "answer": { "mustInclude": ["75%", "3,000", "12 months"] },
+    "expectedCitations": [
+      {
+        "docId": "all-employee-handbook",
+        "sectionId": "7-learning-and-development/7-4-tuition-support-for-degrees",
+        "sectionHeadingPrefix": "7.4"
+      }
+    ]
+  },
+  {
+    "id": "Q19",
+    "category": "handbook",
+    "apiKeyTeam": "general",
+    "question": "What is the retirement match?",
+    "answer": { "mustInclude": ["100%", "5%", "probation"] },
+    "expectedCitations": [
+      {
+        "docId": "all-employee-handbook",
+        "sectionId": "8-benefits-and-wellbeing/8-3-retirement-savings",
+        "sectionHeadingPrefix": "8.3"
+      }
+    ]
+  },
+  {
+    "id": "Q20",
+    "category": "handbook",
+    "apiKeyTeam": "general",
+    "question": "How many counselling sessions does the EAP offer?",
+    "answer": { "mustInclude": ["6", "5100"] },
+    "expectedCitations": [
+      {
+        "docId": "all-employee-handbook",
+        "sectionId": "8-benefits-and-wellbeing/8-5-employee-assistance-programme",
+        "sectionHeadingPrefix": "8.5"
+      }
+    ]
+  },
+  {
+    "id": "Q21",
+    "category": "handbook",
+    "apiKeyTeam": "general",
+    "question": "How often are laptops replaced?",
+    "answer": { "mustInclude": ["36 months", "24 months"] },
+    "expectedCitations": [
+      {
+        "docId": "all-employee-handbook",
+        "sectionId": "9-equipment-and-workspace/9-2-laptop-refresh",
+        "sectionHeadingPrefix": "9.2"
+      }
+    ]
+  },
+  {
+    "id": "Q22",
+    "category": "handbook",
+    "apiKeyTeam": "general",
+    "question": "Where is the assembly point at the Pune office?",
+    "answer": { "mustInclude": ["garden", "entrance"] },
+    "expectedCitations": [
+      {
+        "docId": "all-employee-handbook",
+        "sectionId": "10-health-safety-and-wellbeing-at-work/10-3-assembly-points",
+        "sectionHeadingPrefix": "10.3"
+      }
+    ]
+  },
+  {
+    "id": "Q23",
+    "category": "handbook",
+    "apiKeyTeam": "general",
+    "question": "What data classification applies to compensation data?",
+    "answer": { "mustInclude": ["restricted"] },
+    "expectedCitations": [
+      {
+        "docId": "all-employee-handbook",
+        "sectionId": "11-information-security-and-data-privacy/11-5-data-classification",
+        "sectionHeadingPrefix": "11.5"
+      }
+    ]
+  },
+  {
+    "id": "Q24",
+    "category": "handbook",
+    "apiKeyTeam": "general",
+    "question": "What is the on-call allowance?",
+    "answer": { "mustInclude": ["150", "2 hours"] },
+    "expectedCitations": [
+      {
+        "docId": "all-employee-handbook",
+        "sectionId": "19-on-call-and-out-of-hours-support/19-4-on-call-allowance",
+        "sectionHeadingPrefix": "19.4"
+      }
+    ]
+  },
+  {
+    "id": "Q25",
+    "category": "handbook",
+    "apiKeyTeam": "general",
+    "question": "How much is the referral bonus and when is it paid?",
+    "answer": { "mustInclude": ["1,500", "probation"] },
+    "expectedCitations": [
+      {
+        "docId": "all-employee-handbook",
+        "sectionId": "20-recruitment-referrals-and-internal-mobility/20-3-the-referral-programme",
+        "sectionHeadingPrefix": "20.3"
+      }
+    ]
+  },
+  {
+    "id": "Q26",
+    "category": "handbook",
+    "apiKeyTeam": "general",
+    "question": "What relocation lump sum applies to an international move, and when must it be repaid?",
+    "answer": { "mustInclude": ["8,000", "12 months"] },
+    "expectedCitations": [
+      {
+        "docId": "all-employee-handbook",
+        "sectionId": "21-relocation-and-business-travel/21-2-relocation-package",
+        "sectionHeadingPrefix": "21.2"
+      },
+      {
+        "docId": "all-employee-handbook",
+        "sectionId": "21-relocation-and-business-travel/21-3-repayment",
+        "sectionHeadingPrefix": "21.3"
+      }
+    ]
+  },
+  {
+    "id": "Q27",
+    "category": "handbook",
+    "apiKeyTeam": "general",
+    "question": "What does the Singapore office provide instead of a cafeteria?",
+    "answer": { "mustInclude": ["200", "voucher"] },
+    "expectedCitations": [
+      {
+        "docId": "all-employee-handbook",
+        "sectionId": "22-office-guides/22-3-singapore-office",
+        "sectionHeadingPrefix": "22.3"
+      }
+    ]
+  },
+  {
+    "id": "Q28",
+    "category": "handbook",
+    "apiKeyTeam": "general",
+    "question": "How many paid volunteering days are there, and what donations are matched?",
+    "answer": { "mustInclude": ["2", "250"] },
+    "expectedCitations": [
+      {
+        "docId": "all-employee-handbook",
+        "sectionId": "23-culture-events-and-community/23-5-volunteering",
+        "sectionHeadingPrefix": "23.5"
+      }
+    ]
+  },
+  {
+    "id": "Q29",
+    "category": "handbook",
+    "apiKeyTeam": "general",
+    "question": "How soon must a new manager complete Manager Essentials training?",
+    "answer": { "mustInclude": ["60 days"] },
+    "expectedCitations": [
+      {
+        "docId": "all-employee-handbook",
+        "sectionId": "24-a-guide-for-people-managers/24-2-manager-essentials-training",
+        "sectionHeadingPrefix": "24.2"
+      }
+    ]
+  },
+  {
+    "id": "Q30",
+    "category": "handbook",
+    "apiKeyTeam": "general",
+    "question": "What severance applies in a restructuring?",
+    "answer": { "mustInclude": ["2 weeks", "year of service"] },
+    "expectedCitations": [
+      {
+        "docId": "all-employee-handbook",
+        "sectionId": "19-on-call-and-out-of-hours-support/18-8-redundancy-and-restructuring",
+        "sectionHeadingPrefix": "18.8"
+      }
+    ]
+  },
+  {
+    "id": "Q31",
+    "category": "precision_trap",
+    "apiKeyTeam": "general",
+    "question": "Within how many working days must a post-incident review be written?",
+    "answer": { "mustInclude": ["5 working days"] },
+    "expectedCitations": [],
+    "acceptableCitationSets": [
+      [
+        {
+          "docId": "all-employee-handbook",
+          "sectionId": "19-on-call-and-out-of-hours-support/19-8-after-the-incident",
+          "sectionHeadingPrefix": "19.8"
+        }
+      ],
+      [{ "docId": "all-incident-runbook", "sectionId": "post-incident-review" }]
+    ]
+  },
+  {
+    "id": "Q32",
+    "category": "precision_trap",
+    "apiKeyTeam": "general",
+    "question": "What is the notice period for a confirmed people manager?",
+    "answer": { "mustInclude": ["90 days"] },
+    "expectedCitations": [
+      {
+        "docId": "all-employee-handbook",
+        "sectionId": "3-employment-basics/3-6-notice-periods",
+        "sectionHeadingPrefix": "3.6"
+      }
+    ]
+  },
+  {
+    "id": "Q33",
+    "category": "precision_trap",
+    "apiKeyTeam": "general",
+    "question": "How long do I have to report a lost laptop, and how long to report an accident?",
+    "answer": { "mustInclude": ["1 hour", "24 hours"] },
+    "expectedCitations": [
+      {
+        "docId": "all-employee-handbook",
+        "sectionId": "11-information-security-and-data-privacy/11-3-lost-or-stolen-devices",
+        "sectionHeadingPrefix": "11.3"
+      },
+      {
+        "docId": "all-employee-handbook",
+        "sectionId": "10-health-safety-and-wellbeing-at-work/10-6-reporting-accidents-and-near-misses",
+        "sectionHeadingPrefix": "10.6"
+      }
+    ],
+    "acceptableCitationSets": [
+      [
+        {
+          "docId": "all-employee-handbook",
+          "sectionId": "26-frequently-asked-questions/26-3-security-and-safety",
+          "sectionHeadingPrefix": "26.3"
+        }
+      ],
+      [
+        {
+          "docId": "all-employee-handbook",
+          "sectionId": "11-information-security-and-data-privacy/11-3-lost-or-stolen-devices",
+          "sectionHeadingPrefix": "11.3"
+        },
+        {
+          "docId": "all-employee-handbook",
+          "sectionId": "10-health-safety-and-wellbeing-at-work/10-6-reporting-accidents-and-near-misses",
+          "sectionHeadingPrefix": "10.6"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "Q34",
+    "category": "precision_trap",
+    "apiKeyTeam": "general",
+    "question": "How long is probation for someone who joins as a people manager?",
+    "answer": { "mustInclude": ["6 months"] },
+    "expectedCitations": [
+      {
+        "docId": "all-employee-handbook",
+        "sectionId": "3-employment-basics/3-5-probation",
+        "sectionHeadingPrefix": "3.5"
+      }
+    ]
+  },
+  {
+    "id": "Q35",
+    "category": "precision_trap",
+    "apiKeyTeam": "general",
+    "question": "When does a Severity 1 incident escalate if no one acknowledges it?",
+    "answer": { "mustInclude": ["10 minutes", "5 minutes"] },
+    "expectedCitations": [
+      {
+        "docId": "all-employee-handbook",
+        "sectionId": "19-on-call-and-out-of-hours-support/19-3-response-commitments",
+        "sectionHeadingPrefix": "19.3"
+      }
+    ]
+  }
+]

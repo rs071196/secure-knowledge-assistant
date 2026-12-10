@@ -1,0 +1,21 @@
+---
+description: Vitest, evaluation harness, and scoring rubric
+globs: ["eval/**/*", "**/*.test.ts", "**/*.spec.ts", "vitest.config.*"]
+alwaysApply: false
+---
+## Assessment
+- Ship an **evaluation report** with **retrieval accuracy** and **answer accuracy**.
+
+## Harness (from evaluation corpus spec in `docs/test_questions/`)
+- **Q1–35**: correct only if **answer and citation** match.
+- **Q36–44**: standard **"I don't know"**, no restricted hints.
+- **A1–A6**: pass on **REST and MCP directly** (not agent-only).
+- **`list_sources`**: team-visible titles only; latest Leave Policy for HR.
+- **Audit**: one entry per call; no keys or restricted text.
+
+## Practice
+- Vitest for unit/integration; security regressions in dedicated tests.
+- Never load answer-key PDF/markdown into ingestion or embeddings.
+- Chunking experiment (Q15–35, hit@5): phase 16 in `docs/IMPLEMENTATION_PLAN.md`.
+
+Do not mark IMPLEMENTATION_PLAN phases **completed** without green tests.

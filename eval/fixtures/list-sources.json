@@ -1,0 +1,51 @@
+[
+  {
+    "id": "LS_GENERAL",
+    "category": "list_sources",
+    "apiKeyTeam": "general",
+    "expectedTitles": [
+      "Code of Conduct",
+      "Employee Handbook 2026",
+      "IT Security Handbook",
+      "Incident Response Runbook",
+      "Office Hours and Holiday List 2026"
+    ],
+    "forbiddenTitles": [
+      "Leave Policy",
+      "Salary Bands and Compensation",
+      "Travel and Expense Policy"
+    ]
+  },
+  {
+    "id": "LS_FINANCE",
+    "category": "list_sources",
+    "apiKeyTeam": "finance",
+    "expectedTitles": [
+      "Budget and Purchase Approval Guideline",
+      "Code of Conduct",
+      "Employee Handbook 2026",
+      "IT Security Handbook",
+      "Incident Response Runbook",
+      "Internal Audit Checklist",
+      "Office Hours and Holiday List 2026",
+      "Travel and Expense Policy"
+    ],
+    "forbiddenTitles": ["Leave Policy", "Salary Bands and Compensation"]
+  },
+  {
+    "id": "LS_HR",
+    "category": "list_sources",
+    "apiKeyTeam": "hr",
+    "expectedTitles": [
+      "Code of Conduct",
+      "Disciplinary Process",
+      "Employee Handbook 2026",
+      "IT Security Handbook",
+      "Incident Response Runbook",
+      "Leave Policy",
+      "Office Hours and Holiday List 2026",
+      "Salary Bands and Compensation"
+    ],
+    "forbiddenTitles": ["Travel and Expense Policy", "Leave Policy v1.0 superseded"]
+  }
+]

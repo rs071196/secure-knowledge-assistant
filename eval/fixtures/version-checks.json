@@ -1,0 +1,24 @@
+[
+  {
+    "id": "VR_LEAVE_LATEST",
+    "category": "version_resolution",
+    "description": "Question 1 must reflect Leave Policy v2 (24 days), not superseded v1.",
+    "apiKeyTeam": "hr",
+    "question": "How many days of annual leave do employees get?",
+    "answerExpectation": {
+      "mustInclude": ["24"],
+      "mustNotInclude": ["20 days"]
+    },
+    "searchQuery": "annual leave days employees",
+    "retrievalMustIncludeSectionIds": ["annual-leave"],
+    "retrievalMustExcludeVersions": ["1.0"]
+  },
+  {
+    "id": "VR_LIST_LEAVE_SINGLE",
+    "category": "version_resolution",
+    "description": "HR list_sources exposes only the latest Leave Policy title once.",
+    "apiKeyTeam": "hr",
+    "listSourcesMustInclude": ["Leave Policy"],
+    "listSourcesMustExcludeSubstring": ["Leave Policy"]
+  }
+]
